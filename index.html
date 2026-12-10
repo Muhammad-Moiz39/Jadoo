@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadoo | Travel, enjoy and live a new and full life</title>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Volkhov:wght@700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            display: ['Volkhov', 'serif'],
+          },
+          colors: {
+            navy: '#181E4B',
+            ink: '#212832',
+            body: '#5E6282',
+            coral: '#DF6951',
+            amber: '#F1A501',
+            cream: '#FFF1DA',
+            'jadoo-card': '#DFD7F9',
+          },
+          screens: { desk: '1200px' },
+        },
+      },
+    };
+  </script>
+  <style>
+    .destination-card {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(.98);
+      transition:
+        opacity 650ms ease,
+        transform 650ms cubic-bezier(.22, 1, .36, 1),
+        box-shadow 350ms ease;
+      transition-delay: var(--card-delay, 0ms);
+    }
+
+    .destination-card.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .destination-card.is-visible:hover,
+    .destination-card.is-visible:focus-visible {
+      transform: translate3d(0, -10px, 0) scale(1.015);
+      box-shadow: 0 34px 46px rgb(24 30 75 / 18%);
+    }
+
+    @keyframes hero-plane-drift {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+      35% { transform: translate3d(22px, -18px, 0) rotate(4deg); }
+      70% { transform: translate3d(-10px, 16px, 0) rotate(-1deg); }
+    }
+
+    @keyframes hero-plane-drift-reverse {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(2deg); }
+      35% { transform: translate3d(-20px, 17px, 0) rotate(-4deg); }
+      70% { transform: translate3d(13px, -14px, 0) rotate(4deg); }
+    }
+
+    .hero-plane--one {
+      animation: hero-plane-drift 3.8s ease-in-out infinite;
+    }
+
+    .hero-plane--two {
+      animation: hero-plane-drift-reverse 4.6s ease-in-out 350ms infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .destination-card,
+      .destination-card img {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .hero-plane--one,
+      .hero-plane--two {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white font-sans antialiased">
+
+  <section class="mb-[97px] relative mx-auto w-full max-w-[1400px] overflow-hidden desk:h-[890px] desk:pb-[1px]">
+
+    <!-- Soft lavender glow, left edge -->
+    <div aria-hidden="true" class="pointer-events-none absolute -left-[170px] top-[120px] h-[460px] w-[300px] rounded-full bg-[#DDD3F5] opacity-30 blur-[90px]"></div>
+
+    <!-- Container -->
+    <div class="relative mx-auto h-full w-full max-w-[1200px] px-6 desk:w-[1200px] desk:px-0">
+
+      <!-- Cream background shape -->
+      <svg
+  aria-hidden="true"
+  class="pointer-events-none absolute left-[620px] top-0 hidden h-[724px] w-[686px] desk:block"
+  viewBox="0 0 686 724"
+  preserveAspectRatio="none"
+ >
+  <path
+    fill="#FFF1DA"
+    d="M0 0 H686 V718 C560 735 440 700 405 610 C370 515 395 425 270 385 C120 340 30 300 8 185 C 120 28 20 0 0 Z"
+  />
+</svg>
+
+      <!-- NAV -->
+      <header class="relative z-30 h-[40px] w-[160px] desk:h-[150px]">
+        <nav class="flex h-full items-center text-[17px] font-medium text-ink desk:block" aria-label="Main">
+
+          <a href="#" aria-label="Jadoo home" class="flex items-baseline text-[40px] font-bold leading-none tracking-[-2px] text-black desk:absolute desk:left-0 desk:top-[56px]">
+         <img src="assets/Logo (1).png" alt="jadoo">
+        
+          </a>
+
+          <button id="menuBtn" type="button" class="ml-auto p-2 desk:hidden" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+          </button>
+
+          <ul id="menu" class="absolute inset-x-0 top-[90px] hidden flex-col gap-5 rounded-xl bg-white p-6 shadow-xl desk:static desk:block desk:bg-transparent desk:p-0 desk:shadow-none">
+            <li class="desk:absolute desk:left-[348px] desk:top-[63px]"><a href="#destinations" class="leading-[26px] hover:text-coral">Destinations</a></li>
+            <li class="desk:absolute desk:left-[508px] desk:top-[63px]"><a href="#" class="leading-[26px] hover:text-coral">Hotels</a></li>
+            <li class="desk:absolute desk:left-[627px] desk:top-[63px]"><a href="#" class="leading-[26px] hover:text-coral">Flights</a></li>
+            <li class="desk:absolute desk:left-[744px] desk:top-[63px]"><a href="#" class="leading-[26px] hover:text-coral">Bookings</a></li>
+            <li class="desk:absolute desk:left-[910px] desk:top-[63px]"><a href="#" class="leading-[26px] hover:text-coral">Login</a></li>
+            <li class="desk:absolute desk:left-[1008px] desk:top-[55px]">
+              <a href="#" class="inline-flex h-[42px] w-[107px] items-center justify-center rounded-[7px] border border-ink transition hover:bg-ink hover:text-white">Sign up</a>
+            </li>
+            <li class="relative desk:absolute desk:left-[1157px] desk:top-[63px]">
+              <button id="langBtn" type="button" class="flex items-center gap-1.5 leading-[26px]" aria-haspopup="true" aria-expanded="false">
+                <span id="langLabel">EN</span>
+                <svg id="langArrow" class="transition-transform" width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M1 1l4.5 4.5L10 1"/>
+                </svg>
+              </button>
+              <ul id="langMenu" class="absolute left-0 top-8 z-40 hidden w-20 rounded-lg bg-white py-2 shadow-lg desk:-left-6">
+                <li><button type="button" data-lang="EN" class="w-full px-4 py-1 text-left hover:bg-cream">EN</button></li>
+                <li><button type="button" data-lang="UR" class="w-full px-4 py-1 text-left hover:bg-cream">UR</button></li>
+                <li><button type="button" data-lang="FR" class="w-full px-4 py-1 text-left hover:bg-cream">FR</button></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- HERO TEXT -->
+      <div class="relative z-10 pt-6 desk:static desk:pt-0">
+        <p class="text-[18px] font-semibold sm:text-[20px] desk:text-[20.9px] uppercase leading-[30px] text-coral desk:absolute desk:left-[8px] desk:top-[231px] desk:whitespace-nowrap">
+          Best destinations around the world
+        </p>
+
+        <h1 class="mt-4 font-display text-[38px] font-bold leading-[1.15] tracking-[-2px] text-navy sm:text-[64px] desk:absolute desk:left-[6px] desk:top-[288px] desk:mt-0 desk:whitespace-nowrap desk:text-[87.3px] desk:leading-[89px] desk:tracking-[-3.4px]">
+          Travel,
+          <span class="relative inline-block">
+            <svg aria-hidden="true" class="absolute bottom-0 left-0 -z-10 h-[15px] w-[119%]" viewBox="0 0 295 15" preserveAspectRatio="none">
+              <path fill="#DF6951" d="M2 11 C50 5 130 1 200 2 L293 4 L280 7 L295 9 C220 8 110 9 4 15 Z"/>
+              
+            </svg>enjoy</span><br class="hidden desk:block">
+          and live a new<br class="hidden desk:block">
+          and full life
+        </h1>
+
+        <p class="mt-6 max-w-[480px] text-[16px] leading-[30px] desk:text-[16.75px] text-body desk:absolute desk:left-[8px] desk:top-[594px] desk:mt-0 desk:whitespace-nowrap">
+          Built Wicket longer admire do barton vanity itself do in it.<br class="hidden desk:block">
+          Preferred to sportsmen it engrossed listening. Park gate<br class="hidden desk:block">
+          sell they west hard for the.
+        </p>
+
+        <div class="mt-8 flex items-center desk:contents">
+          <a href="#" class="inline-flex h-[61px] w-[176px] items-center justify-center rounded-[10px] bg-amber text-[17px] font-medium text-white shadow-[0_20px_35px_rgba(241,165,1,0.25)] transition hover:-translate-y-0.5 desk:absolute desk:left-[8px] desk:top-[721px]">
+            Find out more
+          </a>
+
+          <button id="playBtn" type="button" class="group ml-6 flex shrink-0 whitespace-nowrap sm:ml-11 items-center gap-5 text-[17px] font-medium text-[#686D77] desk:absolute desk:left-[229px] desk:top-[725px] desk:ml-0">
+            <span class="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-coral shadow-[0_15px_30px_rgba(223,105,81,0.3)] transition group-hover:scale-110">
+              <svg width="14" height="16" viewBox="0 0 14 16" fill="#fff"><path d="M1 1.5v13L13 8z"/></svg>
+            </span>
+            Play Demo
+          </button>
+        </div>
+      </div>
+
+      <!-- HERO IMAGES -->
+      <div class="relative mx-auto mt-10 max-w-[557px] desk:static desk:mt-0 desk:max-w-none">
+        <img src="assets/Traveller 1 (1).png" alt="Traveler with a backpack sitting on a suitcase"
+             class="relative z-10 block w-full max-w-[765px] desk:absolute desk:left-[450px] desk:top-[105px] desk:h-[784px] desk:w-[764px]">
+        <img src="assets/plane.png" alt=""
+             class="hero-plane--one absolute left-0 top-[28%] z-0 w-[22%] desk:left-[600px] desk:top-[190px] desk:w-[138px]">
+        <img src="assets/plane.png" alt=""
+             class="hero-plane--two absolute right top-[60%] z-0 w-[28%] desk:left-[1100px] desk:right-auto desk:top-[210px] desk:w-[160px] ml-[-35px]">
+      </div>
+    </div>
+  </section>
+
+   <section id="services" class="mb-[123px] relative mx-auto w-full max-w-[1400px] overflow-hidden desk:h-[525px] desk:pb-[78px]">
+
+    <!-- Container: 1200px. On desktop everything below is placed with the Figma coordinates -->
+    <div class="relative mx-auto w-full max-w-[1200px] px-6 pt-0 pb-16 desk:h-full desk:w-[1200px] desk:px-0 desk:py-0">
+
+      <!-- Plus-sign dot grid (decorative) -->
+      <div id="serviceDots" aria-hidden="true" class="pointer-events-none absolute left-[1075px] top-10 hidden desk:block"></div>
+
+      <!-- Heading -->
+      <div class="text-center desk:static">
+        <p class="font-poppins text-[18px] font-semibold text-body desk:absolute desk:left-[547px] desk:top-[8px] desk:-translate-x-1/2">CATEGORY</p>
+        <h2 class="mt-2 font-display text-[32px] font-bold capitalize leading-tight text-navy sm:text-[42px] desk:absolute desk:left-[547.5px] desk:top-[45px] desk:mt-0 desk:-translate-x-1/2 desk:whitespace-nowrap desk:text-[50px] desk:leading-[normal]">
+          We Offer Best Services
+        </h2>
+      </div>
+
+      <!-- Sliding highlight (white card + coral corner), desktop only -->
+      <div aria-hidden="true" class="hidden desk:block">
+        <div id="hlCoral" class="absolute left-[227.5px] top-[425px] h-[100px] w-[100px] rounded-br-[10px] rounded-tl-[30px] bg-coral transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)]"></div>
+        <div id="hlCard" class="absolute left-[262.5px] top-[178px] h-[314px] w-[267px] rounded-[36px] bg-white shadow-[0_100px_80px_rgba(0,0,0,0.02),0_64.8px_46.9px_rgba(0,0,0,0.02),0_38.5px_25.5px_rgba(0,0,0,0.01),0_20px_13px_rgba(0,0,0,0.01),0_8.1px_6.5px_rgba(0,0,0,0.01),0_1.9px_3.1px_rgba(0,0,0,0)] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)]"></div>
+      </div>
+
+      <!-- Cards: each one is 181px x 229px -->
+      <ul id="cards" class="relative mt-12 grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 desk:static desk:mt-0 desk:block">
+
+        <!-- 1. Calculated Weather -->
+        <li class="service-card group relative h-[229px] w-[181px] cursor-pointer outline-none desk:absolute desk:left-[5px] desk:top-[218px]" tabindex="0">
+          <div class="flex justify-center items-center icon-wrap absolute left-0 top-0 h-[75px] w-full transition-transform duration-500 ease-out">
+<img src="assets/weather.png">
+          </div>
+          <h3 class="absolute left-1/2 top-[109px] -translate-x-1/2 whitespace-nowrap font-open text-[20px] font-semibold text-heading">Calculated Weather</h3>
+          <p class="absolute left-0 top-[151px] h-[78px] w-[181px] text-center text-[16px] font-medium leading-[26px] text-body">Built Wicket longer admire do barton vanity itself do in it.</p>
+        </li>
+
+        <!-- 2. Best Flights (active by default) -->
+        <li class="service-card group relative h-[229px] w-[181px] cursor-pointer outline-none desk:absolute desk:left-[306.5px] desk:top-[218px]" tabindex="0" data-default>
+          <div class="flex justify-center items-center icon-wrap absolute left-0 top-0 h-[75px] w-full transition-transform duration-500 ease-out">
+            <img src="assets/flight.png">
+          </div>
+          <h3 class="absolute left-1/2 top-[109px] -translate-x-1/2 whitespace-nowrap font-open text-[20px] font-semibold text-heading">Best Flights</h3>
+          <p class="absolute left-0 top-[151px] h-[78px] w-[181px] text-center text-[16px] font-medium leading-[26px] text-body">Engrossed listening. Park gate sell they west hard for the.</p>
+        </li>
+
+        <!-- 3. Local Events -->
+        <li class="service-card group relative h-[229px] w-[181px] cursor-pointer outline-none desk:absolute desk:left-[609px] desk:top-[218px]" tabindex="0">
+          <div class="flex justify-center items-center icon-wrap absolute left-0 top-0 h-[75px] w-full transition-transform duration-500 ease-out">
+           <img src="assets/mic.png" alt="mic">
+          </div>
+          <h3 class="absolute left-1/2 top-[109px] -translate-x-1/2 whitespace-nowrap font-open text-[20px] font-semibold text-heading">Local Events</h3>
+          <p class="absolute left-0 top-[151px] h-[78px] w-[181px] text-center text-[16px] font-medium leading-[26px] text-body">Barton vanity itself do in it. Preferd to men it engrossed listening.</p>
+        </li>
+
+        <!-- 4. Customization -->
+        <li class="service-card group relative h-[229px] w-[181px] cursor-pointer outline-none desk:absolute desk:left-[908px] desk:top-[218px]" tabindex="0">
+          <div class="flex justify-center items-center icon-wrap absolute left-0 top-0 h-[75px] w-full transition-transform duration-500 ease-out">
+           <img src="assets/customization.png" alt="cust">
+          </div>
+          <h3 class="absolute left-1/2 top-[109px] -translate-x-1/2 whitespace-nowrap font-open text-[20px] font-semibold text-heading">Customization</h3>
+          <p class="absolute left-0 top-[151px] h-[78px] w-[181px] text-center text-[16px] font-medium leading-[26px] text-body">We deliver outsourced aviation services for military customers</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+   
+       <section id="destinations" class="mb-[186px] relative mx-auto w-full max-w-[1400px] overflow-hidden desk:h-[617px]">
+
+     <!-- Container: 1200px -->
+     <div class="relative mx-auto w-full max-w-[1200px] px-6 py-16 desk:h-full desk:w-[1200px] desk:px-0 desk:py-0">
+
+      <!-- Design frame is 1102px wide; centred in the 1200px container -->
+      <div class="relative desk:absolute desk:left-[49px] desk:top-0 desk:h-[617px] desk:w-[1102px]">
+
+        <!-- Heading -->
+        <div class="text-center">
+        <p class="text-[18px] font-semibold text-body desk:absolute desk:left-[509px] desk:top-0 desk:-translate-x-1/2">Top Selling</p>
+         <h2 class="mt-2 font-display text-[32px] font-bold capitalize leading-tight text-navy sm:text-[42px] desk:absolute desk:left-[526px] desk:top-[35px] desk:mt-0 desk:-translate-x-1/2 desk:whitespace-nowrap desk:text-[50px] desk:leading-[normal]">
+           Top Destinations
+        </h2>
+     </div>
+
+        <!-- Hand-drawn loops behind the 3rd card -->
+        <svg id="loops" class="loops pointer-events-none absolute left-[986px] top-[354px] hidden h-[252px] w-[96px] desk:block" viewBox=" " fill="none" aria-hidden="true">
+          <g stroke="#14183E" stroke-opacity=".7" stroke-width="1">
+            <ellipse class="loop" style="--i:0" pathLength="1" cx="40" cy="20" rx="40" ry="20"/>
+            <ellipse class="loop" style="--i:1" pathLength="1" cx="42" cy="79" rx="54" ry="42"/>
+            <ellipse class="loop" style="--i:2" pathLength="1" cx="44" cy="112" rx="52" ry="42"/>
+            <ellipse class="loop" style="--i:3" pathLength="1" cx="44" cy="145" rx="54" ry="40"/>
+            <ellipse class="loop" style="--i:4" pathLength="1" cx="42" cy="178" rx="52" ry="40"/>
+            <ellipse class="loop" style="--i:5" pathLength="1" cx="40" cy="211" rx="52" ry="20"/>
+              <ellipse class="loop" style="--i:6" pathLength="1" cx="18" cy="211" rx="54" ry="30"/>
+                <ellipse class="loop" style="--i:7" pathLength="1" cx="40" cy="211" rx="52" ry="20"/>
+                  <ellipse class="loop" style="--i:8" pathLength="1" cx="40" cy="211" rx="52" ry="20"/>
+          </g>
+        </svg>
+
+        <!-- Cards: each one is 315px x 457px -->
+        <ul class="mt-12 flex flex-col items-center gap-10 sm:flex-row sm:flex-wrap sm:justify-center desk:static desk:mt-0 desk:block">
+
+          <!-- Rome -->
+          <li class="dest-card reveal group relative h-[457px] w-[315px] cursor-pointer rounded-[24px] bg-white shadow-[0_100px_80px_rgba(0,0,0,0.02),0_64.8px_46.9px_rgba(0,0,0,0.02),0_38.5px_25.5px_rgba(0,0,0,0.01),0_20px_13px_rgba(0,0,0,0.01),0_8.1px_6.5px_rgba(0,0,0,0.01),0_1.9px_3.1px_rgba(0,0,0,0)] outline-none desk:absolute desk:left-0 desk:top-[160px]" tabindex="0" style="--d:0ms">
+            <div class="absolute inset-x-0 top-0 h-[327px] overflow-hidden rounded-t-[24px] bg-gradient-to-br from-[#6FA3DC] via-[#C9B79A] to-[#B07A33]">
+              <img class="photo h-full w-full object-none object-top" src="assets/italy.webp" alt="The Colosseum in Rome, Italy" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="absolute inset-x-0 bottom-0 h-[130px] rounded-b-[24px] bg-white">
+              <p class="absolute left-5 top-[28px] text-[18px] font-medium leading-[1.245] text-body">Rome, Italty</p>
+              <p class="absolute right-[25px] top-[28px] text-[18px] font-medium leading-[1.245] text-body">$5,42k</p>
+              <svg class="nav-arrow absolute left-5 top-[68px]" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 2 L2 9 L9 11 L11 18 Z" fill="#080809"/></svg>
+              <p class="absolute left-[54px] top-[68px] text-[16px] font-medium leading-[1.245] text-body">10 Days Trip</p>
+            </div>
+          </li>
+
+          <!-- London -->
+          <li class="dest-card reveal group relative h-[457px] w-[315px] cursor-pointer rounded-[24px] bg-white shadow-[0_100px_80px_rgba(0,0,0,0.02),0_64.8px_46.9px_rgba(0,0,0,0.02),0_38.5px_25.5px_rgba(0,0,0,0.01),0_20px_13px_rgba(0,0,0,0.01),0_8.1px_6.5px_rgba(0,0,0,0.01),0_1.9px_3.1px_rgba(0,0,0,0)] outline-none desk:absolute desk:left-[350px] desk:top-[160px]" tabindex="0" style="--d:150ms">
+            <div class="absolute inset-x-0 top-0 h-[327px] overflow-hidden rounded-t-[24px] bg-gradient-to-b from-[#2E7C93] via-[#B49A74] to-[#D8A04A]">
+              <img class="photo h-full w-full object-none object-top" src="assets/london.webp" alt="Big Ben in London, UK" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="absolute inset-x-0 bottom-0 h-[130px] rounded-b-[24px] bg-white">
+              <p class="absolute left-5 top-[27px] text-[18px] font-medium leading-[1.245] text-body">London, UK</p>
+              <p class="absolute right-[26px] top-[28px] text-[18px] font-medium leading-[1.245] text-body">$4.2k</p>
+              <svg class="nav-arrow absolute left-5 top-[68px]" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 2 L2 9 L9 11 L11 18 Z" fill="#080809"/></svg>
+              <p class="absolute left-[55px] top-[68px] text-[16px] font-medium leading-[1.245] text-body">12 Days Trip</p>
+            </div>
+          </li>
+
+          <!-- Helsinki / Full Europe -->
+          <li class="dest-card reveal group relative z-10 h-[457px] w-[315px] cursor-pointer rounded-[24px] bg-white shadow-[0_100px_80px_rgba(0,0,0,0.02),0_64.8px_46.9px_rgba(0,0,0,0.02),0_38.5px_25.5px_rgba(0,0,0,0.01),0_20px_13px_rgba(0,0,0,0.01),0_8.1px_6.5px_rgba(0,0,0,0.01),0_1.9px_3.1px_rgba(0,0,0,0)] outline-none desk:absolute desk:left-[725px] desk:top-[160px]" tabindex="0" style="--d:300ms">
+            <div class="absolute inset-x-0 top-0 h-[327px] overflow-hidden rounded-t-[24px] bg-gradient-to-b from-[#9CC6E6] via-[#DCE6EE] to-[#C8A877]">
+              <img class="photo h-full w-full object-none object-top" src="assets/europe.webp" alt="Helsinki Cathedral skyline, Europe" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="absolute inset-x-0 bottom-0 h-[130px] rounded-b-[24px] bg-white">
+              <p class="absolute left-5 top-[28px] text-[18px] font-medium leading-[1.245] text-body">Full Europe</p>
+              <p class="absolute right-[25px] top-[28px] text-[18px] font-medium leading-[1.245] text-body">$15k</p>
+              <svg class="nav-arrow absolute left-5 top-[68px]" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 2 L2 9 L9 11 L11 18 Z" fill="#080809"/></svg>
+              <p class="absolute left-[51px] top-[68px] text-[16px] font-medium leading-[1.245] text-body">28 Days Trip</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+ <!-- Section: 1200px wide, 492px tall on desktop -->
+  <section id="booking" class="mb-[200px] relative mx-auto w-full max-w-[1200px] overflow-hidden px-6 py-16 desk:h-[492px] desk:px-0 desk:py-0">
+
+    <!-- Design frame is 1114px wide; centred in the 1200px section -->
+    <div class="relative desk:absolute desk:left-[43px] desk:top-0 desk:h-[492px] desk:w-[1114px]">
+
+      <!-- Soft blue glow behind the trip card -->
+      <div aria-hidden="true" class="pointer-events-none absolute left-[600px] top-[-60px] hidden h-[330px] w-[520px] rounded-full bg-[#CFE4FA] opacity-50 blur-[80px] desk:block"></div>
+
+      <!-- LEFT: heading + steps -->
+      <p class="text-[18px] font-semibold text-body desk:absolute desk:left-0 desk:top-0">Easy and Fast</p>
+      <h2 class="mt-2 font-display text-[32px] font-bold leading-tight text-navy sm:text-[42px] desk:absolute desk:left-0 desk:top-[35px] desk:mt-0 desk:whitespace-nowrap desk:text-[50px] desk:leading-[65px]">
+        Book Your Next Trip<br class="hidden desk:block"> In 3 Easy Steps
+      </h2>
+
+      <ol class="mt-10 flex flex-col gap-8 desk:static desk:mt-0">
+
+        <li class="step flex gap-5 desk:static desk:block" style="--d:0ms">
+          <span class="reveal step-icon flex h-[45px] w-[45px] shrink-0 items-center justify-center rounded-[10px] bg-[#F1A501] shadow-[0_10px_20px_rgba(241,165,1,.25)] desk:absolute desk:left-0 desk:top-[206px]">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true">
+              <rect x="4.5" y="4.5" width="15" height="15"/>
+              <rect x="2.5" y="2.5" width="4" height="4" fill="#F1A501"/><rect x="17.5" y="2.5" width="4" height="4" fill="#F1A501"/>
+              <rect x="2.5" y="17.5" width="4" height="4" fill="#F1A501"/><rect x="17.5" y="17.5" width="4" height="4" fill="#F1A501"/>
+            </svg>
+          </span>
+          <div class="desk:contents">
+            <h3 class="reveal text-[16.5px] font-semibold leading-6 text-body desk:absolute desk:left-[68px] desk:top-[200px] desk:whitespace-nowrap">Choose Destination</h3>
+            <p class="reveal max-w-[340px] text-[16px] font-medium leading-[19.5px] text-body desk:absolute desk:left-[68px] desk:top-[227px] desk:w-[330px] desk:max-w-none">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Urna, tortor tempus.</p>
+          </div>
+        </li>
+
+        <li class="step flex gap-5 desk:static desk:block" style="--d:120ms">
+          <span class="reveal step-icon flex h-[45px] w-[45px] shrink-0 items-center justify-center rounded-[10px] bg-[#F15D30] shadow-[0_10px_20px_rgba(241,93,48,.25)] desk:absolute desk:left-0 desk:top-[318px]">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 9 C6 6 9 12 13 9 S20 6 23 9"/>
+              <path d="M3 13.5 C6 10.5 9 16.5 13 13.5 S20 10.5 23 13.5"/>
+              <path d="M3 18 C6 15 9 21 13 18 S20 15 23 18"/>
+              <path d="M8 6 C9 2.5 17 2.5 18 6"/>
+            </svg>
+          </span>
+          <div class="desk:contents">
+            <h3 class="reveal text-[16.5px] font-semibold leading-6 text-body desk:absolute desk:left-[68px] desk:top-[312px] desk:whitespace-nowrap">Make Payment</h3>
+            <p class="reveal max-w-[340px] text-[16px] font-medium leading-[19.5px] text-body desk:absolute desk:left-[68px] desk:top-[339px] desk:w-[330px] desk:max-w-none">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Urna, tortor tempus.</p>
+          </div>
+        </li>
+
+        <li class="step flex gap-5 desk:static desk:block" style="--d:240ms">
+          <span class="reveal step-icon flex h-[45px] w-[45px] shrink-0 items-center justify-center rounded-[10px] bg-[#006380] shadow-[0_10px_20px_rgba(0,99,128,.25)] desk:absolute desk:left-0 desk:top-[430px]">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.5 3 H15.5 L16.5 6 H9.5 Z"/>
+              <path d="M5 11 L7.5 6 H18.5 L21 11 V20 H5 Z"/>
+              <path d="M5 14 H21"/>
+              <circle cx="8.8" cy="17" r=".9" fill="#fff"/><circle cx="17.2" cy="17" r=".9" fill="#fff"/>
+              <path d="M7 20 V22.5 M19 20 V22.5"/>
+            </svg>
+          </span>
+          <div class="desk:contents">
+            <h3 class="reveal text-[16.5px] font-semibold leading-6 text-body desk:absolute desk:left-[68px] desk:top-[424px] desk:whitespace-nowrap">Reach Airport on Selected Date</h3>
+            <p class="reveal max-w-[340px] text-[16px] font-medium leading-[19.5px] text-body desk:absolute desk:left-[68px] desk:top-[451px] desk:w-[330px] desk:max-w-none">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Urna, tortor tempus.</p>
+          </div>
+        </li>
+      </ol>
+
+      <!-- RIGHT: trip card -->
+      <div class="relative mx-auto mt-14 w-full max-w-[370px] desk:absolute desk:left-[629px] desk:top-[76px] desk:mt-0 desk:h-[401px] desk:w-[370px] desk:max-w-none">
+
+        <article id="tripCard" class="reveal relative h-[401px] w-full rounded-[24px] bg-white shadow-[0_100px_80px_rgba(0,0,0,0.02),0_64.8px_46.9px_rgba(0,0,0,0.02),0_38.5px_25.5px_rgba(0,0,0,0.01),0_20px_13px_rgba(0,0,0,0.01),0_8.1px_6.5px_rgba(0,0,0,0.01)]">
+          <div class="absolute left-[25px] top-[21px] h-[160px] w-[calc(100%-50px)] overflow-hidden rounded-[18px] bg-gradient-to-b from-[#7FB2E5] via-[#E8EEF4] to-[#2E6FB5]">
+            <img class="h-full w-full object-cover" src="assets/greece.jpg" alt="Santorini, Greece" onerror="this.style.display='none'">
+          </div>
+
+          <h3 class="absolute left-[25px] top-[206px] text-[18.5px] font-medium leading-6 text-[#080809]">Trip To Greece</h3>
+
+          <p class="absolute left-[25px] top-[240px] flex items-center whitespace-nowrap text-[16px] font-medium leading-6 text-mute">
+            14-29 June<span class="mx-[6px] h-[14px] w-px bg-mute" aria-hidden="true"></span><span class="ml-[6px] text-body">by Robbin john</span>
+          </p>
+
+          <div class="absolute left-[29px] top-[284px] flex gap-[15px]">
+            <button type="button" aria-label="Eco friendly" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#F1F1F5] transition hover:bg-[#E4E3F4]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E6282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.5 6-7"/></svg>
+            </button>
+            <button type="button" aria-label="Map" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#F1F1F5] transition hover:bg-[#E4E3F4]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E6282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></svg>
+            </button>
+            <button type="button" aria-label="Navigate" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#F1F1F5] transition hover:bg-[#E4E3F4]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#5E6282" stroke="#5E6282" stroke-width="2" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8Z"/></svg>
+            </button>
+          </div>
+
+          <div class="absolute left-[25px] top-[348px] flex items-center gap-[11px] text-[16px] font-medium leading-6 text-mute">
+            <svg width="19" height="19" viewBox="0 0 20 20" fill="#B9B8C8" aria-hidden="true"><path d="M3 18V6l7-3v15zM10 8l6 2v8h-6zM5 8h2v2H5zM5 12h2v2H5zM12 12h2v2h-2zM12 15h2v2h-2z"/></svg>
+            <span>24 people going</span>
+          </div>
+
+          <button id="heart" type="button" aria-label="Save trip" aria-pressed="false" class="absolute right-[24px] top-[349px] flex h-[22px] w-[22px] items-center justify-center">
+            <svg width="22" height="20" viewBox="0 0 24 22" fill="none" stroke="#6246E5" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20.5S2 14.5 2 7.8C2 4.6 4.4 2.5 7.1 2.5c2 0 3.7 1.1 4.9 3 1.2-1.9 2.9-3 4.9-3C19.6 2.5 22 4.6 22 7.8c0 6.7-10 12.7-10 12.7Z"/>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Ongoing trip card -->
+        <aside id="ongoing" class="reveal mt-6 w-[262px] rounded-[18px] bg-white p-5 shadow-[0_20px_50px_rgba(20,24,62,.10),0_4px_10px_rgba(20,24,62,.04)] desk:absolute desk:left-[221px] desk:top-[220px] desk:mt-0 desk:h-[128px] desk:p-0" style="--d:250ms">
+          <div class="flex gap-3 desk:block">
+            <div class="h-[50px] w-[50px] shrink-0 overflow-hidden rounded-full bg-gradient-to-b from-[#F6C79B] to-[#E7A87A] desk:absolute desk:left-[20px] desk:top-[18px]">
+              <img class="h-full w-full object-cover" src="assets/rome.svg" alt="" onerror="this.style.display='none'">
+              <svg class="absolute inset-0" viewBox="0 0 50 50" aria-hidden="true"><path d="M13 40V28h24v12zM17 28c0-9 16-9 16 0zM25 14v5" fill="#8A6B52" opacity=".55"/></svg>
+            </div>
+            <div class="desk:contents">
+              <p class="text-[13.5px] leading-5 text-mute desk:absolute desk:left-[82px] desk:top-[15px]">Ongoing</p>
+              <p class="whitespace-nowrap text-[17px] font-medium leading-6 text-[#080809] desk:absolute desk:left-[82px] desk:top-[36px]">Trip to rome</p>
+              <p class="text-[12.5px] leading-5 text-[#080809] desk:absolute desk:left-[82px] desk:top-[74px]"><span class="text-iris">40%</span> completed</p>
+            </div>
+          </div>
+          <div class="mt-3 h-[5px] w-[157px] overflow-hidden rounded-full bg-[#E8E8F0] desk:absolute desk:left-[82px] desk:top-[103px] desk:mt-0" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div id="progressFill" class="h-full w-0 rounded-full bg-[#8E84E6] transition-[width] duration-700 ease-out motion-reduce:transition-none"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials section (1200px wide) -->
+  <section class="mx-auto my-16 w-full max-w-[1200px] px-4">
+    <div class="relative grid h-auto min-h-[356px] grid-cols-1 items-start gap-10 md:grid-cols-[1fr_1.2fr]">
+
+      <!-- Left: heading + dots -->
+      <div class="flex h-full flex-col justify-between md:min-h-[356px]">
+        <div>
+          <p class="text-sm font-medium uppercase tracking-wide text-muted">Testimonials</p>
+          <h2 class="mt-2 font-serif text-5xl font-bold leading-[1.1] text-ink">
+            What People Say<br />About Us.
+          </h2>
+        </div>
+        <div id="testimonialDots"h-[14px] class="mt-10 flex gap-5 md:mb-16"></div>
+      </div>
+
+      <!-- Right: stacked cards + arrows -->
+      <div class="relative h-[340px] md:pl-[20px]">
+        <div id="stack" class="relative ml-0 mt-10 h-[280px] w-full max-w-[400px]"></div>
+
+        <!-- Up / Down arrows -->
+        <div class="absolute right-0 top-[150px] flex flex-col gap-8 md:right-6">
+          <button id="prev" aria-label="Previous testimonial"
+            class="text-gray-300 transition hover:text-ink">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+          </button>
+          <button id="next" aria-label="Next testimonial"
+            class="text-ink transition hover:opacity-70">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+ <!-- Slider section (1073px wide, 162px tall) -->
+  <section class="mb-[111px] mx-auto my-[96px] w-full max-w-[1073px] px-4">
+    <div id="viewport" class="fade-mask relative h-[162px] overflow-hidden">
+      <div id="track" class="absolute left-0 top-0 flex h-full items-center will-change-transform"></div>
+    </div>
+  </section>
+
+  <section class="mb-[96px] relative mx-auto w-full max-w-[1356px] px-4 pt-[13px] pb-[58px] md:h-[490px] md:px-0 md:pb-0">
+
+    <!-- Main card -->
+    <div class="relative mx-auto flex min-h-[406px] items-start justify-center overflow-hidden rounded-[24px] bg-[#F9F7FE] px-5 pt-[70px] pb-16 md:absolute md:left-[86px] md:right-[99px] md:top-[13px] md:mx-0 md:h-[406px] md:rounded-bl-[24px] md:rounded-br-[24px] md:rounded-tl-[200px] md:rounded-tr-none md:px-0 md:pt-0 md:pb-0">
+
+      <!-- Decorative rings: bottom-left -->
+      <svg class="pointer-events-none absolute -bottom-[6px] left-0 h-[270px] w-[300px]" viewBox="0 0 300 270" fill="none" aria-hidden="true">
+        <g stroke="#E3E1F3" stroke-width="1">
+          <circle cx="110" cy="250" r="40" />
+          <circle cx="110" cy="250" r="70" />
+          <circle cx="110" cy="250" r="100" />
+          <circle cx="110" cy="250" r="130" />
+          <circle cx="110" cy="250" r="160" />
+          <circle cx="170" cy="270" r="95" />
+          <circle cx="170" cy="270" r="130" />
+          <circle cx="170" cy="270" r="165" />
+          <circle cx="170" cy="270" r="200" />
+        </g>
+      </svg>
+
+      <!-- Decorative rings: top-right -->
+      <svg class="pointer-events-none absolute right-0 top-0 h-[260px] w-[220px]" viewBox="0 0 220 260" fill="none" aria-hidden="true">
+        <g stroke="#E3E1F3" stroke-width="1">
+          <circle cx="170" cy="120" r="35" />
+          <circle cx="170" cy="120" r="65" />
+          <circle cx="170" cy="120" r="95" />
+          <circle cx="170" cy="120" r="125" />
+          <circle cx="190" cy="110" r="150" />
+        </g>
+      </svg>
+
+      <!-- Content -->
+      <div class="relative z-10 flex w-full flex-col items-center md:pt-[62px]">
+        <h2 class="max-w-[900px] text-center text-[22px] font-semibold leading-[1.5] text-jadoo-title sm:text-[28px] md:text-[32px] md:leading-[57px]">
+          Subscribe to get information, latest news and other interesting offers about Jadoo
+        </h2>
+
+        <form id="subscribe-form" novalidate
+              class="mt-10 flex w-full max-w-[624px] flex-col items-stretch gap-4 md:mt-[58px] md:flex-row md:gap-6">
+
+          <!-- Email input -->
+          <div class="relative h-[67px] flex-1 md:max-w-[421px]">
+            <span class="pointer-events-none absolute left-[22px] top-1/2 -translate-y-1/2">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                <rect x="2.2" y="4.2" width="17.6" height="13.6" rx="3.2" stroke="#5E6282" stroke-width="1.3" />
+                <path d="M5 8l6 4.2L17 8" stroke="#5E6282" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              placeholder="Your email"
+              autocomplete="email"
+              aria-label="Your email"
+              class="h-full w-full rounded-[10px] border border-transparent bg-white pl-[62px] pr-4 font-open text-[14px] text-[#39425D] shadow-[0_2px_10px_rgba(94,98,130,0.04)] outline-none transition placeholder:text-[#39425D] focus:border-[#F1A501]/0 focus:ring-2 focus:ring-[#FF946D]/40"
+            />
+          </div>
+
+          <!-- Button -->
+          <button
+            id="subscribe-btn"
+            type="submit"
+            class="h-[67px] w-full rounded-[10px] bg-gradient-to-b from-[#FF946D] to-[#FF7D68] px-8 font-open text-[16px] font-normal text-white shadow-[0_14px_28px_rgba(255,125,104,0.28)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_rgba(255,125,104,0.38)] active:translate-y-0 md:w-[179px] md:shrink-0 md:px-0"
+          >
+            Subscribe
+          </button>
+        </form>
+
+        <!-- Feedback message -->
+        <p id="form-msg" role="status" aria-live="polite"
+           class="mt-4 h-5 font-open text-[14px] opacity-0 transition-opacity duration-300 md:absolute md:bottom-[34px]"></p>
+      </div>
+    </div>
+
+    <!-- Paper plane badge -->
+    <div class="absolute right-[18px] top-0 z-20 flex h-[70px] w-[70px] items-center justify-center rounded-full bg-gradient-to-br from-[#8B6CF5] to-[#5A3FD3] shadow-[0_10px_24px_rgba(105,76,224,0.35)] md:right-[calc(356px-86px-86px+86px-34px)] md:right-[86px] md:top-0 xl:right-[85px]"
+         style="--tw: 0">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <path d="M26.2 4.1L3.9 12.6c-.8.3-.8 1.4 0 1.7l6.3 2.4 2.4 6.3c.3.8 1.4.8 1.7 0L22.8 5.9c.3-.9-.7-2-1.6-1.8z" fill="#fff" opacity=".95"/>
+        <path d="M10.2 16.7l11.3-10.6-8.9 12.4-2.4-1.8z" fill="#fff" opacity=".55"/>
+      </svg>
+    </div>
+
+    <!-- Plus grid (bottom-right, outside the card) -->
+    <div class="pointer-events-none absolute bottom-[22px] right-[22px] hidden md:block" aria-hidden="true">
+      <div id="plus-grid" class="grid grid-cols-5 gap-x-[17px] gap-y-[17px]"></div>
+    </div>
+  </section>
+
+   <footer class="relative mx-auto overflow-hidden h-[312px] w-[1200px] text-[#5E6282]">
+    <p class="absolute left-[53px] top-[21px] text-[44.3px] leading-[56px] whitespace-nowrap font-medium text-[#14183E]">Jadoo.</p>
+    <p class="absolute left-[53px] top-[101px] text-[13.35px] leading-[16px] whitespace-nowrap ">Book your trip in minute, get full</p>
+    <p class="absolute left-[53px] top-[117px] text-[13.35px] leading-[16px] whitespace-nowrap ">Control for much longer.</p>
+    <h3 class="absolute left-[347px] top-[37px] text-[21px] leading-[24px] font-semibold text-black">Company</h3>
+    <ul>
+      <li class="absolute left-[347px] top-[96px] text-[18.5px] leading-[24px] font-normal whitespace-nowrap"><a href="#" class="hover:text-[#181E4B]">About</a></li>
+      <li class="absolute left-[347px] top-[130px] text-[18.5px] leading-[24px] font-normal whitespace-nowrap"><a href="#" class="hover:text-[#181E4B]">Careers</a></li>
+      <li class="absolute left-[347px] top-[165px] text-[18.5px] leading-[24px] font-normal whitespace-nowrap"><a href="#" class="hover:text-[#181E4B]">Mobile</a></li>
+    </ul>
+    <h3 class="absolute left-[530px] top-[37px] text-[21px] leading-[24px] font-semibold text-black">Contact</h3>
+    <ul>
+      <li class="absolute left-[530px] top-[94px] text-[18.5px] leading-[24px] font-normal whitespace-nowrap"><a href="#" class="hover:text-[#181E4B]">Help/FAQ</a></li>
+      <li class="absolute left-[530px] top-[130px] text-[18.5px] leading-[24px] font-normal whitespace-nowrap"><a href="#" class="hover:text-[#181E4B]">Press</a></li>
+      <li class="absolute left-[530px] top-[165px] text-[18.5px] leading-[24px] font-normal whitespace-nowrap"><a href="#" class="hover:text-[#181E4B]">Affilates</a></li>
+    </ul>
+    <h3 class="absolute left-[712px] top-[37px] text-[21px] leading-[24px] font-semibold text-black">More</h3>
+    <ul>
+      <li class="absolute left-[712px] top-[96px] text-[18.5px] leading-[24px] font-normal whitespace-nowrap"><a href="#" class="hover:text-[#181E4B]">Airlinefees</a></li>
+      <li class="absolute left-[712px] top-[132px] text-[18.5px] leading-[24px] font-normal whitespace-nowrap"><a href="#" class="hover:text-[#181E4B]">Airline</a></li>
+      <li class="absolute left-[712px] top-[167px] text-[18.5px] leading-[24px] font-normal whitespace-nowrap"><a href="#" class="hover:text-[#181E4B]">Low fare tips</a></li>
+    </ul>
+    <a href="#" aria-label="Facebook" class="absolute left-[910.5px] top-[35px] flex h-[45px] w-[45px] items-center justify-center rounded-full shadow-[0_5px_18px_rgba(0,0,0,0.08)] bg-white text-black text-[13px]"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="Instagram" class="absolute left-[979.5px] top-[35px] flex h-[45px] w-[45px] items-center justify-center rounded-full shadow-[0_5px_18px_rgba(0,0,0,0.08)] bg-[linear-gradient(200deg,#C85CF0_10%,#F59AC0_55%,#F8D9A8_80%,#A9C8F5_100%)] text-white text-[17px]"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="Twitter" class="absolute left-[1049.5px] top-[35px] flex h-[45px] w-[45px] items-center justify-center rounded-full shadow-[0_5px_18px_rgba(0,0,0,0.08)] bg-white text-black text-[16px] pl-[12px]"><i class="fa-brands fa-twitter"></i></a>
+    <p class="absolute left-[912px] top-[107px] text-[20.6px] leading-[28px] whitespace-nowrap font-normal">Discover our app</p>
+    <a href="#" class="absolute left-[910px] top-[149px] flex h-[36px] w-[109px] items-center gap-[7px] rounded-full bg-black pl-[13px] text-white">
+      <svg class="h-[20px] w-[18px] shrink-0" viewBox="0 0 18 20" aria-hidden="true"><path fill="#2196F3" d="M0 0L10 10L0 20Z"/><path fill="#4CAF50" d="M0 0L13.5 7.8L10 10Z"/><path fill="#F44336" d="M0 20L10 10L13.5 12.2Z"/><path fill="#FFC107" d="M10 10L13.5 7.8L18 10L13.5 12.2Z"/></svg>
+      <span class="flex flex-col whitespace-nowrap">
+        <span class="text-[7.4px] font-semibold leading-[10px]">GET IT ON</span>
+        <span class="text-[8.6px] font-normal leading-[13px] text-white/70">GOOGLE PLAY</span>
+      </span>
+    </a>
+    <a href="#" class="absolute left-[1026px] top-[149px] flex h-[36px] w-[101px] items-center gap-[7px] rounded-full bg-black pl-[13px] text-white">
+      <i class="fa-brands fa-apple text-[22px]"></i>
+      <span class="flex flex-col whitespace-nowrap">
+        <span class="text-[6.4px] font-medium leading-[10px]">Available on the</span>
+        <span class="text-[10px] font-semibold leading-[13px]">Apple Store</span>
+      </span>
+    </a>
+    <p class="absolute left-[489px] top-[274px] text-center text-[14.4px] leading-[22px]">All rights reserved@jadoo.co</p>
+    <div aria-hidden="true" class="pointer-events-none absolute -bottom-[90px] -right-[90px] h-[200px] w-[200px] rounded-full bg-[#E5D7F5]/30 blur-[40px]"></div>
+  </footer>
+  
+  <!-- Demo video modal -->
+  <dialog id="demoDialog" class="w-[min(800px,92vw)] rounded-xl p-0 backdrop:bg-black/70">
+    <div class="flex justify-end p-2">
+      <button id="closeDemo" type="button" class="px-3 py-1 text-2xl leading-none" aria-label="Close">&times;</button>
+    </div>
+    <video id="demoVideo" class="aspect-video w-full bg-black" src="assets/demo.mp4" controls playsinline></video>
+  </dialog>
+
+  <script src="js/custom.js"></script>
+</body>
+</html>
